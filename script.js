@@ -40,17 +40,17 @@
      One card can be open at a time inside a group is tempting, but people
      compare projects side by side, so any number stay open. */
   function setOpen(card, open) {
-    const btn = card.querySelector(".card-top");
+    const btn = card.querySelector(".card-toggle");
     const panel = card.querySelector(".card-panel");
     card.dataset.open = open ? "true" : "false";
     btn.setAttribute("aria-expanded", open ? "true" : "false");
-    btn.querySelector(".card-more span").textContent = open ? "Close" : "Detail";
+    btn.querySelector("span").textContent = open ? "Hide details" : "Details";
     if (open) panel.removeAttribute("hidden");
     else panel.setAttribute("hidden", "");
   }
 
   document.querySelectorAll(".card").forEach((card) => {
-    const btn = card.querySelector(".card-top");
+    const btn = card.querySelector(".card-toggle");
     btn.addEventListener("click", () => {
       setOpen(card, card.dataset.open !== "true");
     });

@@ -46,7 +46,7 @@ const fail = (m) => problems.push(m);
 const OWNED = new Set([
   "getsquadfit.com",
   "vyasadithya.com",
-  "mastersmentor.srivathsanvenkateswaran.workers.dev",
+  "mastersmentor.com",
   "tarvo-five.vercel.app",
   "jcomm-one.vercel.app",
   "varalakshmi-tiffins.vercel.app",

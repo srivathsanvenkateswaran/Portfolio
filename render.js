@@ -33,20 +33,13 @@
   const stacksFor = (id) => work.stacks.filter((g) => g.members.includes(id));
 
   /* Status, in plain English rather than in the vocabulary the data uses.
-     `isLive` marks the two states worth colouring: someone else is using it,
-     or you can go and look at it right now. */
+     Each status keeps one colour across the whole page, so "In real use"
+     never means green in one group and red in the next. */
   const STATUS = {
-    running: { text: "In real use", isLive: true },
-    live:    { text: "Deployed", isLive: true },
-    private: { text: "Built, not deployed", isLive: false },
-    archive: { text: "Archive", isLive: false },
-  };
-
-  const GROUP_COLOR = {
-    business: "var(--rose)",
-    transit:  "var(--teal)",
-    money:    "var(--ochre)",
-    personal: "var(--olive)",
+    running: { text: "In real use", tone: "running" },
+    live:    { text: "Live", tone: "live" },
+    private: { text: "Not deployed", tone: "quiet" },
+    archive: { text: "Archive", tone: "quiet" },
   };
 
   const external = (href) => !href.startsWith("mailto:");
@@ -61,28 +54,19 @@
     work.groups.forEach((g) => {
       const projects = work.projects.filter((p) => p.group === g.id);
 
-      const section = el("section", { class: "group observe" });
-      section.style.setProperty("--group-color", GROUP_COLOR[g.id] || "var(--accent)");
-
-      /* The counts do work the prose used to: how many, and how many of them
-         somebody else is actually using. */
-      const inUse = projects.filter((p) => STATUS[p.status].isLive).length;
+      const section = el("section", { class: "group observe", id: "group-" + g.id });
 
       section.appendChild(
         el("div", { class: "group-head" }, [
-          el("div", { class: "group-meta" }, [
-            el("p", { class: "section-label", text: g.label }),
-            el("span", { class: "group-count", text: projects.length + " projects" }),
-            /* "deployed", not "live": this counts running + live, and the hero
-               already claims a smaller number for what someone else is using. */
-            inUse ? el("span", { class: "group-count is-live", text: inUse + " deployed" }) : null,
-          ].filter(Boolean)),
           el("h3", { text: g.name }),
           el("p", { class: "lede", text: g.lede }),
         ])
       );
 
-      const grid = el("div", { class: "cards" });
+      /* Two or four cards sit as pairs: in rows of three they left one card
+         stranded on a row of its own. */
+      const paired = projects.length === 2 || projects.length === 4;
+      const grid = el("div", { class: "cards" + (paired ? " is-paired" : "") });
       projects.forEach((p) => grid.appendChild(card(p)));
       section.appendChild(grid);
 
@@ -91,20 +75,14 @@
   }
 
   function card(p) {
-    const status = STATUS[p.status] || { text: p.status, isLive: false };
+    const status = STATUS[p.status] || { text: p.status, tone: "quiet" };
     const panelId = "panel-" + p.id;
+    const primary = (p.links || [])[0];
 
-    const top = el("button", {
-      class: "card-top",
-      type: "button",
-      "aria-expanded": "false",
-      "aria-controls": panelId,
-    }, [
+    const top = el("div", { class: "card-top" }, [
       el("div", { class: "card-title-row" }, [
-        el("span", { class: "card-name", text: p.name }),
-        el("span", {
-          class: "card-status" + (status.isLive ? " is-live" : ""),
-        }, [
+        el("h4", { class: "card-name", text: p.name }),
+        el("span", { class: "card-status is-" + status.tone }, [
           el("i", { class: "dot", "aria-hidden": "true" }),
           el("span", { text: status.text }),
         ]),
@@ -112,11 +90,28 @@
       el("p", { class: "card-outcome", text: p.outcome }),
       el("div", { class: "chips" },
         (p.stack || []).map((s) => el("span", { class: "chip", text: s }))),
-      el("span", { class: "card-more" }, [
-        el("span", { text: "Detail" }),
+    ]);
+
+    /* The live site is the strongest evidence a card has, so it sits on the
+       face of the card instead of behind the disclosure. */
+    const foot = el("div", { class: "card-foot" }, [
+      el("button", {
+        class: "card-toggle",
+        type: "button",
+        "aria-expanded": "false",
+        "aria-controls": panelId,
+      }, [
+        el("span", { text: "Details" }),
         el("span", { class: "card-chevron", "aria-hidden": "true" }),
       ]),
-    ]);
+      primary ? el("a", {
+        class: "card-visit",
+        href: primary.href,
+        target: "_blank",
+        rel: "noopener",
+        text: primary.label + " \u2197",
+      }) : null,
+    ].filter(Boolean));
 
     const fields = [];
     const field = (k, v) => fields.push(
@@ -159,11 +154,11 @@
     if (shared.length) {
       field("Shares a stack", shared.map((g) => {
         const others = g.members.filter((m) => m !== p.id).map((m) => byId[m].name);
-        return g.label + " — also " + others.join(", ");
+        return g.label + ", also used by " + others.join(", ");
       }).join(". "));
     }
 
-    const links = (p.links || []).map((l) => el("a", {
+    const links = (p.links || []).slice(1).map((l) => el("a", {
       href: l.href,
       target: external(l.href) ? "_blank" : null,
       rel: external(l.href) ? "noopener" : null,
@@ -182,7 +177,7 @@
       class: "panel card card-hover",
       "data-project": p.id,
       "data-open": "false",
-    }, [top, panel]);
+    }, [top, foot, panel]);
   }
 
   /* ----------------------------------------------------------
@@ -218,18 +213,15 @@
   function drawStats() {
     const host = document.getElementById("stat-row");
     if (!host) return;
-    const st = india.stats;
     const running = work.projects.filter((p) => p.status === "running").length;
     /* Velocity first: it is the strongest number here and the easiest to check.
-       See scripts/velocity.sh for how the two build figures are counted. */
+       See scripts/velocity.sh for how the two build figures are counted. The
+       travel figures live with the map, not here. */
     [
-      [13, "products"],
-      ["1,765", "commits"],
-      [running, "in real use"],
-      [work.projects.length, "shipped"],
-      [st.days, "days travelled"],
-      [st.cities, "cities"],
-      [st.states, "states & UTs"],
+      [13, "products in 7 weeks"],
+      ["1,765", "commits in 7 weeks"],
+      [running, "running a business"],
+      [work.projects.length, "projects in all"],
     ].forEach(([n, label]) => {
       host.appendChild(
         el("div", { class: "stat" }, [
@@ -268,9 +260,7 @@
   function drawFooter() {
     const host = document.getElementById("footer-meta");
     if (!host) return;
-    host.textContent =
-      work.projects.length + " shipped · " + india.stats.days + " days on the road · " +
-      new Date().getFullYear();
+    host.textContent = "© " + new Date().getFullYear();
   }
 
   /* ----------------------------------------------------------

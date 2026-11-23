@@ -1,5 +1,5 @@
 /* ============================================================
-   Srivathsan Venkateswaran — portfolio
+   Srivathsan Venkateswaran · portfolio
 
    Design language carried over from TravelPort, the sibling
    site: warm paper surfaces, one blue accent, one amber
@@ -12,7 +12,7 @@
    ============================================================ */
 
 :root {
-  /* ── Surfaces — warm paper ─────────────────────────────── */
+  /* ── Surfaces · warm paper ─────────────────────────────── */
   --canvas:         #f3f1eb;
   --canvas-deep:    #e9e6de;
   --surface:        #fffdf8;
@@ -29,18 +29,16 @@
   --border-light:  #d8d5cc;
   --border-muted:  #bab7af;
 
-  /* ── Accent — blue primary, amber highlight ────────────── */
+  /* ── Accent · blue primary, amber highlight ────────────── */
   --accent:         #2f5d8f;
   --accent-dark:    #234a73;
   --accent-soft:    #e3ebf4;
   --highlight:      #e0a326;
   --highlight-soft: #f7ecd6;
 
-  /* ── Categorical — one per project group ───────────────── */
-  --teal:  #1f6f7a;
-  --olive: #4a7a2e;
-  --rose:  #a8324a;
-  --ochre: #8c6d33;
+  /* ── Status: one colour per status, used nowhere else ──── */
+  --running:      #2f6b2a;
+  --running-soft: #e4efdc;
 
   /* ── Type ──────────────────────────────────────────────── */
   --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -150,7 +148,7 @@ svg { display: block; }
 }
 
 /* ============================================================
-   Primitives — ported from TravelPort
+   Primitives · ported from TravelPort
    ============================================================ */
 
 /* Tiny wide-tracked uppercase label with a leading rule */
@@ -172,7 +170,7 @@ svg { display: block; }
 }
 .section-label.is-accent { color: var(--accent-dark); }
 
-/* Amber highlighter under a word — the yellow half of the palette */
+/* Amber highlighter under a word · the yellow half of the palette */
 .marker {
   background-image: linear-gradient(
     to top,
@@ -381,28 +379,37 @@ svg { display: block; }
   line-height: 1.68;
   color: var(--text-secondary);
 }
-.hero-intro + .hero-intro { margin-top: 1.1rem; }
+.hero-intro a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration-color: var(--highlight);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.hero-intro a:hover { color: var(--accent-dark); }
 .hero-actions {
   margin-top: 1.75rem;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
 }
+@media (max-width: 480px) {
+  .hero-actions, .contact-actions { gap: 8px; }
+  .hero-actions .button, .contact-actions .button { min-height: 44px; padding: 0 14px; }
+}
 
 /* ============================================================
    Stats strip
    ============================================================ */
 
-/* Seven numbers on one line once there is room: as a tall 4x2 block they read
-   as another paragraph, which is the opposite of what numbers are here for. */
+/* Four numbers: two across on a phone, one row once there is room. */
 .stats {
   padding: clamp(1.1rem, 2vw, 1.4rem) clamp(1.25rem, 3vw, 1.75rem);
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: clamp(1rem, 2.5vw, 1.5rem);
 }
-@media (min-width: 620px) { .stats { grid-template-columns: repeat(4, 1fr); } }
-@media (min-width: 1000px) { .stats { grid-template-columns: repeat(7, 1fr); } }
+@media (min-width: 720px) { .stats { grid-template-columns: repeat(4, 1fr); } }
 .stat-n {
   font-family: var(--font-mono);
   font-size: clamp(1.5rem, 2.4vw, 1.9rem);
@@ -422,7 +429,6 @@ svg { display: block; }
 }
 .stats-foot {
   margin-top: 0.85rem;
-  font-size: var(--text-caption);
   max-width: 70ch;
   font-size: var(--text-body-sm);
   color: var(--text-muted);
@@ -448,13 +454,13 @@ svg { display: block; }
 }
 
 /* ============================================================
-   Work — project groups and cards
+   Work · project groups and cards
    ============================================================ */
 
 .group { margin-top: clamp(2.5rem, 4.5vw, 3.5rem); }
 .group-head { max-width: 66ch; }
+.group:first-child { margin-top: 0; }
 .group-head h3 {
-  margin-top: 0.85rem;
   font-size: var(--text-heading);
 }
 .group-head .lede {
@@ -462,7 +468,6 @@ svg { display: block; }
   color: var(--text-secondary);
   font-size: var(--text-body);
 }
-.group .section-label { color: var(--group-color, var(--text-muted)); }
 
 /* Cards size to their own content rather than stretching to the tallest in
    the row: with stretch, opening one card left its neighbours holding several
@@ -481,10 +486,7 @@ svg { display: block; }
   overflow: hidden;
 }
 .card-top {
-  flex: 1;
-  width: 100%;
-  padding: clamp(1.25rem, 2.5vw, 1.75rem);
-  text-align: left;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.25rem, 2.5vw, 1.75rem) 0;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
@@ -517,29 +519,13 @@ svg { display: block; }
   border-radius: 50%;
   background: var(--border-muted);
 }
-.card-status.is-live {
-  color: var(--group-color, var(--accent-dark));
-}
+.card-status.is-running { color: var(--running); }
+.card-status.is-running .dot { background: currentColor; box-shadow: 0 0 0 3px var(--running-soft); }
+.card-status.is-live { color: var(--accent-dark); }
 .card-status.is-live .dot { background: currentColor; }
 
-.group-meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.group-count {
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: var(--canvas-deep);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-}
-.group-count.is-live {
-  background: color-mix(in srgb, var(--group-color) 12%, transparent);
-  color: var(--group-color);
+@media (min-width: 760px) {
+  .cards.is-paired { grid-template-columns: repeat(2, 1fr); }
 }
 .card-outcome {
   font-size: var(--text-body-sm);
@@ -559,17 +545,36 @@ svg { display: block; }
   white-space: nowrap;
 }
 
-.card-more {
+.card-foot {
   margin-top: auto;
+  padding: 1rem clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.1rem, 2.2vw, 1.5rem);
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.card-toggle {
+  min-height: 32px;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent-dark);
+  color: var(--text-secondary);
 }
+.card-toggle:hover { color: var(--ink); }
+.card-visit {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-dark);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.card-visit:hover { text-decoration: underline; text-underline-offset: 3px; }
 .card-chevron {
   width: 8px;
   height: 8px;
@@ -857,7 +862,7 @@ figcaption {
    ============================================================ */
 
 .contact-body {
-  margin-top: 2rem;
+  margin-top: 1.25rem;
   max-width: 62ch;
   font-size: var(--text-subheading);
   line-height: 1.68;

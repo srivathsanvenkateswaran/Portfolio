@@ -15,33 +15,34 @@ window.PORTFOLIO = {
 
   groups: [
     {
+      id: "inuse",
+      name: "In real use",
+      lede: "Four businesses run on these today. The gym takes payments through " +
+            "one, the distributor checks its dues in another, and two mentors " +
+            "get their clients through the websites below.",
+    },
+    {
       id: "business",
-      label: "Client work",
-      name: "Software small businesses actually run on",
-      lede: "Four of these run somebody's business today. Not a pilot, not a demo: " +
-            "the thing they open on a Monday morning. Small businesses rarely get " +
-            "sold software, they get quoted enterprise prices for it. These are " +
-            "priced against what they earn back.",
+      name: "Built for small businesses",
+      lede: "Working products for the kind of business that gets quoted enterprise " +
+            "prices for software, priced against what it earns back instead.",
     },
     {
       id: "transit",
-      label: "Transit & maps",
       name: "Transit and maps",
-      lede: "I have built the same idea four times: take a network, price it, time it, " +
-            "and draw it so a stranger can read it.",
+      lede: "The same idea four times: take a network, price it, time it, and " +
+            "draw it so a stranger can read it.",
     },
     {
       id: "money",
-      label: "Money",
       name: "Money",
-      lede: "I have read markets for seven years. These are the tools I got tired of " +
-            "paying other people for.",
+      lede: "Tools for reading markets and tracking what I own, so I stop paying " +
+            "other people for them.",
     },
     {
       id: "personal",
-      label: "Personal",
-      name: "Built for me and my friends",
-      lede: "Nobody is paying for these. I built them because the weekend was there.",
+      name: "For me and my friends",
+      lede: "Nobody is paying for these. I built them because I wanted them.",
     },
   ],
 
@@ -61,7 +62,7 @@ window.PORTFOLIO = {
 
     /* ---------------- Client work ---------------- */
     {
-      id: "squadfit", group: "business",
+      id: "squadfit", group: "inuse",
       name: "SquadFit", status: "running", version: "v2.70.0",
       outcome: "For the price of two memberships a month, a gym gets three products: " +
                "a sales suite, a member app, and workout tracking.",
@@ -88,43 +89,60 @@ window.PORTFOLIO = {
       repo: null,
     },
     {
-      id: "pharmacare", group: "business",
+      id: "pharmacare", group: "inuse",
       name: "PharmaCare", status: "running",
       outcome: "A distributor can finally see who owes what, without opening the ERP.",
       solves: "A distributor's receivables lived inside a legacy ERP that nobody could query.",
       what: "Reverse engineered the ERP's open-item receivables ledger and " +
             "reproduced its on-screen party balances exactly, proved against two " +
             "independent snapshot columns the ERP writes itself.",
-      stack: ["Next.js static export", "Supabase", "MariaDB source", "nightly sync"],
+      stack: ["Next.js", "Supabase", "MariaDB"],
       notes: [
         "The account-level general ledger disagrees with the bill-wise ledger, " +
         "and the ERP's own screens ignore it. Getting that right was the whole job.",
         "Bilingual user guide, English and Tamil.",
-        "Pure static export, so it hosts anywhere.",
+        "A nightly job syncs the ERP's MariaDB into Supabase. The site itself " +
+        "is a pure static export, so it hosts anywhere.",
       ],
       links: [],
       repo: null,
     },
     {
-      id: "mastersmentor", group: "business",
-      name: "Masters Mentor", short: "MastersMentor", status: "running",
-      outcome: "Turned a consultancy's track record into something a student can actually see before paying.",
-      solves: "An admissions consultancy with no way to show its record or qualify a lead.",
-      what: "Packages, case studies and a free profile-evaluation tool for a " +
-            "consultancy that places Indian students in European business schools.",
-      stack: ["Cloudflare Workers"],
-      links: [{ label: "mastersmentor.workers.dev",
-                href: "https://mastersmentor.srivathsanvenkateswaran.workers.dev/" }],
+      id: "mastersmentor", group: "inuse",
+      name: "Masters Mentor", status: "running",
+      outcome: "Moved an admissions consultancy off a paid WordPress shop and onto " +
+               "a fast static site that costs nothing to host.",
+      solves: "A WordPress and WooCommerce site with a yearly hosting bill, and no " +
+              "clear way for a student to see the record before paying.",
+      what: "The site for a consultancy that places Indian students in Europe's " +
+            "top business schools: five packages, ten case studies, two dozen " +
+            "testimonials, eight admissions guides and a free profile evaluation. " +
+            "Buying a package opens WhatsApp with it already filled in.",
+      stack: ["Next.js 16", "TypeScript", "Tailwind v4", "Cloudflare Workers"],
+      notes: [
+        "Every old WooCommerce URL redirects to its new page, so links and search " +
+        "rankings carried over.",
+        "Static export with no backend and no database.",
+      ],
+      links: [{ label: "mastersmentor.com", href: "https://mastersmentor.com" }],
       repo: null,
     },
     {
-      id: "vyasadithya", group: "business",
+      id: "vyasadithya", group: "inuse",
       name: "Vyas Adithya", status: "running",
-      outcome: "Gave a mentor a front door his clients could find.",
-      solves: "A mentor with no home on the internet.",
-      what: "Personal site for an ex-Amazon, ESCP mentor. Built end to end, " +
-            "live on his own domain, and the site he actually uses.",
-      stack: ["static", "custom domain"],
+      outcome: "Took a mentor off a paid Wix plan and onto a fast site on his own " +
+               "domain that costs nothing to host, with bookings built in.",
+      solves: "A paid Wix site whose pages failed Core Web Vitals and carried his " +
+              "name in none of their titles.",
+      what: "Personal site for an ex-Amazon, ESCP mentor, covering admissions, " +
+            "data analytics careers and investing. Each service has its own page, " +
+            "and a session books straight from the site.",
+      stack: ["Next.js 16", "TypeScript", "Tailwind v4", "Vercel"],
+      notes: [
+        "Structured data on every page and an OG image generated at build time, " +
+        "so it shows up properly in search and in link previews.",
+        "Old Wix URLs redirect permanently to their new pages.",
+      ],
       links: [{ label: "vyasadithya.com", href: "https://vyasadithya.com" }],
       repo: null,
     },
@@ -138,9 +156,10 @@ window.PORTFOLIO = {
             "holds a real conversation, books the slot and hangs up. The owner " +
             "opens a console between patients: who called, what they wanted, what " +
             "got booked, and what the agent got wrong.",
-      stack: ["npm workspaces monorepo", "realtime voice"],
+      stack: ["Go", "Node.js"],
       notes: [
         "Voice latency is the engineering bet the whole thing rests on.",
+        "An npm workspaces monorepo with a Go API.",
         "Clone it and you are talking to the agent in a browser tab in two " +
         "minutes: no phone number, no API key, no paid account.",
       ],
@@ -169,7 +188,7 @@ window.PORTFOLIO = {
       what: "A resellable single-store e-commerce template. To onboard a retailer " +
             "you edit the config, set the env vars and point it at a fresh " +
             "database. Nothing else changes.",
-      stack: ["Next.js App Router", "Tailwind v4", "Drizzle", "Auth.js",
+      stack: ["Next.js", "Tailwind v4", "Drizzle", "Auth.js",
               "Cloudflare R2", "Razorpay"],
       notes: [
         "Every external service is optional and switches itself on when its env " +
@@ -182,12 +201,13 @@ window.PORTFOLIO = {
     {
       id: "darshini", group: "business",
       name: "Darshini template", short: "Darshini", status: "live",
-      outcome: "A complete restaurant site, built on spec and pitched cold to a shop that never replied.",
+      outcome: "A complete small-restaurant site that any tiffin shop or darshini " +
+               "can take over by swapping the menu and the photos.",
       solves: "A neighbourhood tiffin shop losing walk-ins to every competitor that turns up in a search.",
       what: "A complete small-restaurant site: hero, story, signature dishes, full " +
             "menu, visit details. Built speculatively and pitched cold. It was " +
             "never taken up, so it stands as a template rather than as client work.",
-      stack: ["hand-written HTML", "CSS", "vanilla JS"],
+      stack: ["HTML", "CSS", "JavaScript"],
       notes: [
         "No build step, no framework, no npm dependencies. It opens straight " +
         "from disk and deploys to any static host.",
@@ -312,7 +332,7 @@ window.PORTFOLIO = {
       what: "A self-updating quantitative market site: 98 charts of risk, cycles, " +
             "on-chain data, breadth, derivatives and US macro across 27 assets, " +
             "recomputed daily.",
-      stack: ["Next.js", "Python", "free data sources"],
+      stack: ["Next.js", "Python"],
       scale: [
         ["charts", "98"],
         ["assets", "27 coins plus macro"],
@@ -393,13 +413,13 @@ window.PORTFOLIO = {
       when: "January 2023 to June 2023", where: "Chennai",
       note: "Six months on the search platform team, overlapping the last " +
             "semester of college. It turned into the next three years." },
+    { role: "Intern", org: "Zoho Corporation", when: "July 2022", where: "Chennai",
+      note: "A summer inside one of the few Indian companies that builds its " +
+            "whole stack itself." },
     { role: "Social media manager", org: "Freelance and part-time",
       when: "2019 to 2023", where: "",
       note: "Strategy, design and content calendars for pages and brands. Where I " +
             "learned that building the thing is only half of it." },
-    { role: "Intern", org: "Zoho Corporation", when: "July 2022", where: "Chennai",
-      note: "A summer inside one of the few Indian companies that builds its " +
-            "whole stack itself." },
     { role: "B.E.", org: "Thiagarajar College of Engineering", when: "2019 to 2023",
       where: "Madurai",
       note: "Where most of the older public repos began: Android apps, Discord " +

@@ -219,29 +219,36 @@ window.PORTFOLIO = {
     /* ---------------- Transit and maps ---------------- */
     {
       id: "tatak", group: "transit",
-      name: "Tatak", status: "private",
-      outcome: "One search returns a door-to-door trip across Bengaluru's buses and metro, priced leg by leg.",
-      solves: "Crossing Bengaluru usually means a walk, a bus, a metro and another walk.",
-      what: "A multi-modal journey planner across BMTC buses and Namma Metro. " +
-            "Every leg priced in integer paise, metro by fare zone and bus by " +
-            "distance, then ranked and tagged FASTEST, CHEAPEST or MINIMUM_TRANSITS.",
-      stack: ["TypeScript", "GTFS", "Next.js", "Kotlin / Compose"],
-      surface: "A PWA that works offline for an already-issued ticket, a hand-written " +
-               "Trusted Web Activity APK, and a native Kotlin client.",
+      name: "Tatak", status: "live",
+      honour: { text: "Top 250 · Build What Moves India",
+                href: "https://buildwhatmovesindia.com/top-250" },
+      outcome: "One search for every way across Karnataka: door to door on " +
+               "Bengaluru's buses and metro, and on to the state's intercity coaches.",
+      solves: "Crossing Bengaluru means a walk, a bus, a metro and another walk, " +
+              "and leaving it means a different app for every operator.",
+      what: "A multi-modal journey planner. Bengaluru's BMTC buses, Namma Metro and " +
+            "walking legs share one routing graph with 35 Karnataka intercity " +
+            "corridors, so a search that starts at a city bus stop can end in " +
+            "Mangaluru or Hampi. Every route is compared on time, fare and changes, " +
+            "and each leg says whether its timing is live, published or estimated.",
+      stack: ["TypeScript", "GTFS", "Next.js", "ONDC", "Kotlin / Compose"],
+      surface: "A web app that installs as a PWA and an Android app.",
       scale: [
-        ["graph", "~9,100 stops, 34,000+ walking transfers"],
-        ["GTFS parse", "193 MB in 4.8 s"],
-        ["cold start, end to end", "7.0 s"],
-        ["warm /api/plan", "~0.96 s"],
+        ["graph", "9,250 stops, 7,629 routes"],
+        ["GTFS parse, Bengaluru", "193 MB in 4.8 s"],
+        ["warm /api/plan, Bengaluru", "~0.96 s"],
       ],
       notes: [
+        "Reserved KSRTC seats book end to end over ONDC, with seat maps drawn " +
+        "from the operator's own coach geometry.",
+        "Shortlisted in the Build What Moves India Top 250, entered with Gokul AP.",
         "Kannada station names and official line colours carried all the way " +
         "through to the response.",
         "Its README used to advertise 200 ms. That number described a step " +
-        "nobody experiences, so it was measured properly and corrected upward. " +
-        "The numbers above are the honest ones.",
+        "nobody experiences, so it was measured properly and corrected upward.",
       ],
-      links: [],
+      links: [{ label: "tatak.tech", href: "https://tatak.tech" },
+              { label: "Open the app", href: "https://app.tatak.tech" }],
       repo: null,
     },
     {

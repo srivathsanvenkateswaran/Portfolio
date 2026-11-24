@@ -387,6 +387,7 @@ svg { display: block; }
   text-underline-offset: 3px;
 }
 .hero-intro a:hover { color: var(--accent-dark); }
+.hero-intro + .hero-intro { margin-top: 0.6rem; }
 .hero-actions {
   margin-top: 1.75rem;
   display: flex;
@@ -527,6 +528,20 @@ svg { display: block; }
 @media (min-width: 760px) {
   .cards.is-paired { grid-template-columns: repeat(2, 1fr); }
 }
+/* An outside recognition, set on the card face in the highlighter colour. */
+.card-honour {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--highlight-soft);
+  border: 1px solid var(--highlight);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.card-honour:hover { background: var(--highlight); }
 .card-outcome {
   font-size: var(--text-body-sm);
   line-height: 1.62;

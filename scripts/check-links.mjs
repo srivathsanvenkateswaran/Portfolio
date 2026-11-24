@@ -53,6 +53,8 @@ const OWNED = new Set([
   "one-rail.vercel.app",
   "burrito-finance.vercel.app",
   "jimvathsan.vercel.app",
+  "tatak.tech",
+  "app.tatak.tech",
 ]);
 
 /* Third-party profiles, which are meant to point away from him. */

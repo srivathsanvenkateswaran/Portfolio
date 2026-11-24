@@ -87,10 +87,17 @@
           el("span", { text: status.text }),
         ]),
       ]),
+      p.honour ? el("a", {
+        class: "card-honour",
+        href: p.honour.href,
+        target: "_blank",
+        rel: "noopener",
+        text: p.honour.text,
+      }) : null,
       el("p", { class: "card-outcome", text: p.outcome }),
       el("div", { class: "chips" },
         (p.stack || []).map((s) => el("span", { class: "chip", text: s }))),
-    ]);
+    ].filter(Boolean));
 
     /* The live site is the strongest evidence a card has, so it sits on the
        face of the card instead of behind the disclosure. */

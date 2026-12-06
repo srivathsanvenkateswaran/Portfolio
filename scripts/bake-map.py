@@ -11,10 +11,14 @@ Reads (from the TravelPort repo, never fetched at runtime):
   site/public/data/cities/india_cities.json       417 cities with lat/lng
   parsed/*.json                                   the trip files
 
+Also reads scripts/nepal-outline.json, Nepal's border from Natural Earth 10m
+(public domain) as [lon, lat] pairs.
+
 Writes:
   india.js
 """
 
+import datetime
 import json
 import math
 import os
@@ -63,7 +67,45 @@ EXTRA_CITIES = {
     "Goa":            (15.4909, 73.8278, "Goa"),
     "Mangaluru":      (12.9141, 74.8560, "Karnataka"),
     "Mysuru":         (12.2958, 76.6394, "Karnataka"),
+    "Joshimath":      (30.5550, 79.5650, "Uttarakhand"),
+    "Kuari Pass":     (30.4670, 79.5670, "Uttarakhand"),
+    "Kathmandu":      (27.7172, 85.3240, "Nepal"),
+    "Pokhara":        (28.2096, 83.9856, "Nepal"),
+    "Annapurna Base Camp": (28.5300, 83.8780, "Nepal"),
+    "Lumbini":        (27.4696, 83.2760, "Nepal"),
 }
+
+# Trips TravelPort hasn't parsed yet, entered by hand from my notes. Each place
+# lists the dates I was there; stations I only passed through are left out. Once
+# TravelPort has a trip with the same id, the entry here is ignored.
+LATER_TRIPS = [
+    {
+        "id": "2026-kuari-pass", "name": "Kuari Pass and Rishikesh", "year": 2026,
+        "region": "Uttarakhand", "start": "2026-09-18", "end": "2026-09-29",
+        "places": {
+            "Delhi": ["2026-09-20", "2026-09-28"],
+            "Rishikesh": ["2026-09-20", "2026-09-21", "2026-09-24", "2026-09-25",
+                          "2026-09-26", "2026-09-27"],
+            "Joshimath": ["2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24"],
+            "Kuari Pass": ["2026-09-22", "2026-09-23"],
+        },
+    },
+    {
+        "id": "2026-nepal", "name": "Nepal and Annapurna Base Camp", "year": 2026,
+        "region": "Nepal", "start": "2026-10-16", "end": "2026-11-03",
+        "places": {
+            "Delhi": ["2026-10-18"],
+            "Gorakhpur": ["2026-10-19", "2026-11-02"],
+            "Kathmandu": ["2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22"],
+            "Pokhara": ["2026-10-23", "2026-10-24", "2026-10-30", "2026-10-31"],
+            # The whole trek from Jhinu and back, 25 to 30 October.
+            "Annapurna Base Camp": ["2026-10-25", "2026-10-26", "2026-10-27",
+                                    "2026-10-28", "2026-10-29", "2026-10-30"],
+            "Lumbini": ["2026-10-31", "2026-11-01", "2026-11-02"],
+            "Bengaluru": ["2026-11-02"],
+        },
+    },
+]
 
 # Trip-note spellings -> the canonical name we plot under.
 ALIASES = {
@@ -171,6 +213,28 @@ def main():
                 "cities": sorted(seen_here),
             })
 
+    known = {t["id"] for t in trips}
+    for trip in LATER_TRIPS:
+        if trip["id"] in known:
+            continue
+        first, last = (datetime.date.fromisoformat(trip[k]) for k in ("start", "end"))
+        dates = {(first + datetime.timedelta(n)).isoformat() for n in range((last - first).days + 1)}
+        all_days |= dates
+        per_year[trip["year"]] += 1
+        for city, on in trip["places"].items():
+            assert set(on) <= dates, f"{trip['id']}: {city} has a date outside the trip"
+            city_trips[city] += 1
+            city_days[city] += len(on)
+            if city in gazetteer:
+                states_visited.add(gazetteer[city][2])
+            else:
+                unresolved.add(city)
+        trips.append({"id": trip["id"], "name": trip["name"], "year": trip["year"],
+                      "region": trip["region"], "days": len(dates), "cities": sorted(trip["places"])})
+
+    countries = 1 + ("Nepal" in states_visited)
+    states_visited.discard("Nepal")
+
     if unresolved:
         print("No coordinates for: " + ", ".join(sorted(unresolved)), file=sys.stderr)
         print("Add them to EXTRA_CITIES and re-run.", file=sys.stderr)
@@ -202,6 +266,11 @@ def main():
         })
     states.sort(key=lambda s: s["n"])
 
+    # Nepal goes first so India's own border is drawn over the shared edge.
+    with open(os.path.join(HERE, "scripts", "nepal-outline.json")) as fh:
+        pts = [project(lat, lon, meta) for lon, lat in json.load(fh)]
+    states.insert(0, {"n": "Nepal", "v": 1, "d": "M" + "L".join(f"{x},{y}" for x, y in pts) + "Z"})
+
     payload = {
         "viewBox": meta["viewBox"],
         "states": states,
@@ -210,6 +279,7 @@ def main():
         "stats": {
             "trips": len(trips),
             "states": len(states_visited),
+            "countries": countries,
             "cities": len(cities),
             "days": len(all_days),
             "perYear": dict(sorted((y, n) for y, n in per_year.items() if y)),

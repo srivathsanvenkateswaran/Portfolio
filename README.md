@@ -27,7 +27,7 @@ index.html       all the copy
 styles.css       tokens at the top, then one block per section
 site.js          search, tabs, calendar, map, email draft, reading rail
 activity.js      commits per day, written by scripts/activity.sh
-india.js         map geometry and trips, written by scripts/bake-map.py
+india.js         map geometry and trips, written by scripts/bake-map.py (newer trips are listed in that script)
 assets/          portrait, product screenshots, icon sprite (Simple Icons, CC0), share image
 ```
 

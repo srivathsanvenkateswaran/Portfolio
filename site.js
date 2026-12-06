@@ -268,7 +268,7 @@
     const map = $("#map");
     map.setAttribute("viewBox", india.viewBox);
     const land = sv("g", {});
-    india.states.forEach((s) => land.append(sv("path", { d: s.d, class: s.v ? "st been" : "st" })));
+    india.states.forEach((s) => land.append(sv("path", { d: s.d, class: "st" + (s.v ? " been" : "") + (s.n === "Nepal" ? " nepal" : "") })));
     const pins = sv("g", {});
     map.append(land, pins);
 
@@ -311,7 +311,8 @@
         [all ? india.stats.trips : trips.length, "Trips"],
         [all ? india.stats.days : trips.reduce((a, t) => a + t.days, 0), "Days"],
         [shown.length, "Places"],
-        [all ? india.stats.states : new Set(shown.map((c) => c.s)).size, "States and union territories"],
+        [all ? india.stats.states : new Set(shown.map((c) => c.s).filter((s) => s !== "Nepal")).size, "Indian states and union territories"],
+        [shown.some((c) => c.s === "Nepal") ? 2 : 1, "Countries"],
       ];
       $("#tstats").replaceChildren(...stats.map(([n, l]) =>
         el("div", {}, [el("dt", { text: l }), el("dd", { text: String(n) })])));

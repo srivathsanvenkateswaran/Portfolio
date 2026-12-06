@@ -282,8 +282,18 @@ html:not(.js) .inspector { display: block; }
 .map svg { width: 100%; max-height: 680px; }
 .st { fill: #e6eaef; stroke: var(--paper); stroke-width: 1.2; }
 .been { fill: #bfd3f3; }
+.nepal { fill: #b4dcc0; }
 .pin { fill: var(--blue-deep); stroke: #fff; stroke-width: 1.4; }
 .map text { font: 600 calc(15.5px * var(--k, 1)) var(--sans); fill: var(--ink); paint-order: stroke; stroke: rgba(243, 245, 244, .85); stroke-width: 3.5px; stroke-linejoin: round; pointer-events: none; }
+
+.trips { margin-top: 36px; align-items: start; }
+.trips .bar-title { font-size: 17px; }
+.days { padding: 8px 20px 12px; }
+.days div { display: grid; grid-template-columns: 122px 1fr; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line-2); font-size: 16px; line-height: 1.45; }
+.days div:last-child { border-bottom: 0; }
+.days dt { color: var(--ink-3); }
+.days dd { color: var(--ink-2); }
+.days .peak dd { color: var(--ink); font-weight: 600; }
 
 /* ---------- Contact ---------- */
 .contact { gap: 56px; align-items: start; }

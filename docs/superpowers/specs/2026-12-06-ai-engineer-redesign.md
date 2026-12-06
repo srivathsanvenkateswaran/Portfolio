@@ -11,15 +11,15 @@ engineer, with current work, and without looking generated.
 
 - **Kept from the reference:** graph-paper ground, section headings on a dimension line, a progress
   rail, a framed portrait, and each section drawn as a tool from the trade.
-- **Changed:** the tools are an AI engineer's (tokenizer, retrieval, trace, eval, MCP inspector, model
+- **Changed:** the tools are an AI engineer's (tokenizer, retrieval, eval matrix, MCP inspector, model
   registry, tool-call approval). The palette is the five tokenizer tints plus the blue behind the
   portrait, instead of cream and rust.
 - **No decorative data.** The reference fills its heatmap and hashes with invented values. Every
-  figure here comes from a repo, a spec or a work record.
+  figure here comes from one of my own repos.
 - **Copy lives in `index.html`.** The old site drew projects from `data.js`. Static markup works
   without JavaScript, and the search index is built from it at load.
-- **SILQ** work is limited to what is already public. The Ask AI agent and model are credited to the
-  platform team.
+- **Employer work stays at headline level.** Role, product and outcome only. No architecture, pipelines,
+  internal metrics, incidents or unreleased products.
 - **Light theme only**, as before.
 
 ## Corrected from the previous site

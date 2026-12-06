@@ -40,7 +40,7 @@
   /* A few words people would type that the page says differently. */
   const ALSO = {
     phone: ["voice", "android"], call: ["voice"], job: ["engineer"], work: [], hire: ["email", "contact"],
-    reach: ["email"], email: ["email"], rag: ["guides", "citations", "retrieval"], llm: ["model"],
+    reach: ["email"], email: ["email"], rag: ["retrieval"], llm: ["model"],
     evaluation: ["evals"], measured: ["evals", "grades"], college: ["studied"], degree: ["studied"],
     education: ["studied", "graduated"], gym: ["squadfit"], bus: ["tatak"], music: ["attic"], crypto: ["burrito"],
     device: ["phone"], offline: ["device"], hobby: ["travel"], hobbies: ["travel"],
@@ -62,7 +62,7 @@
     const walk = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) {
       const p = walk.currentNode.parentElement;
-      if (p.closest(".bar .mono, .bar-note, .md-h, .card h3, .box-row h3, .index li > b, .sp-track, .legend")) continue;
+      if (p.closest(".bar .mono, .bar-note, .md-h, .card h3, .box-row h3, .index li > b")) continue;
       const block = p.closest("p, li, dd, dt, td, th, h3, span, figcaption");
       const text = walk.currentNode.data.replace(/\s+/g, " ");
       if (text.trim()) out.push([block, text, p]);
@@ -75,7 +75,7 @@
       }
       /* A bold label with its text straight after it: "250" "Final transcript". */
       else if (prev && prev[2] !== p && /\S$/.test(s) && /^[\p{L}\p{N}]/u.test(text)) {
-        s += prev[2].matches("b, .sp-name") ? ": " : prev[2].matches("a") ? ", " : " ";
+        s += prev[2].matches("b") ? ": " : prev[2].matches("a") ? ", " : " ";
       }
       s += text;
     });
@@ -193,11 +193,6 @@
   q.value = chips[0].textContent;
   mark(chips[0]);
   render(q.value);
-
-  /* ---------- Eval squares ---------- */
-  $$(".waffle").forEach((w) => {
-    for (let i = 0; i < 100; i++) w.append(el("i", i < Number(w.dataset.n) ? { class: "on" } : {}));
-  });
 
   /* ---------- Simulated-call matrix: tint by count ---------- */
   $$("#matrix td").forEach((td) => {

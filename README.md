@@ -11,7 +11,6 @@ where each section looks like a tool from his trade. His is DevOps. Mine is AI e
 | Name | A tokenizer view | `o200k_base`, checked with tiktoken |
 | Search this page | A retrieval result list | BM25 in `site.js` over every `data-doc` passage |
 | About | An `AGENTS.md` file | How I work |
-| Ask AI | A trace and an eval run | My work at SILQ |
 | Front | A latency budget and a test matrix | Front's design spec and its `callsim` scenario cards |
 | MCP servers | An MCP inspector | Each server's real tool list |
 | Projects | A commit calendar | `scripts/activity.sh`, from local git history |

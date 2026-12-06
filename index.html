@@ -4,17 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Srivathsan Venkateswaran, AI engineer</title>
-  <meta name="description" content="AI engineer at SILQ. I build assistants, voice agents and MCP servers, and the evals that show whether they got better." />
+  <meta name="description" content="AI engineer at SILQ. I build AI assistants, agents and the products around them, including Tatak, a journey planner for Karnataka." />
   <link rel="canonical" href="https://vathsan.vercel.app/" />
   <meta property="og:title" content="Srivathsan Venkateswaran, AI engineer" />
-  <meta property="og:description" content="Assistants, voice agents and MCP servers, and the evals that show whether they got better." />
+  <meta property="og:description" content="AI assistants, agents and the products around them, including Tatak, a journey planner for Karnataka." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://vathsan.vercel.app/" />
   <meta property="og:image" content="https://vathsan.vercel.app/assets/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#f3f5f4" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%232b5db3'/%3E%3Ctext x='32' y='44' font-family='Helvetica,Arial,sans-serif' font-size='34' font-weight='800' letter-spacing='-1.5' text-anchor='middle' fill='%23fff'%3ESr%3C/text%3E%3C/svg%3E" />
-  <script>document.documentElement.classList.add("js");</script>
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    /* Runs before the first paint, so a dark-mode visitor never sees a white flash. */
+    (function () {
+      var root = document.documentElement, saved = null;
+      root.classList.add("js");
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      root.dataset.theme = dark ? "dark" : "light";
+      document.querySelector('meta[name="theme-color"]').content = dark ? "#12161d" : "#f3f5f4";
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -30,13 +41,17 @@
   <div class="wrap top-in">
     <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">Sr</span>Srivathsan V</a>
     <nav class="nav" aria-label="Sections">
+      <a href="#tatak">Tatak</a>
       <a href="#about">About</a>
-      <a href="#front">Voice</a>
-      <a href="#mcp">MCP</a>
       <a href="#projects">Projects</a>
+      <a href="#mcp">MCP</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </nav>
+    <button class="theme needs-js" id="theme" type="button" aria-label="Switch to dark mode">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg>
+    </button>
   </div>
 </header>
 
@@ -57,7 +72,7 @@
       <p class="tok-note" id="tok-note">That's nine tokens to GPT-4o. “AI engineer” is two.</p>
 
       <p class="hero-role">AI engineer, currently SDE 2 at <a href="https://silq.net">SILQ</a></p>
-      <p class="hero-lede">I build assistants, voice agents and MCP servers, and the evals that show whether they got better. Before this I spent three years on Caterpillar's enterprise search team.</p>
+      <p class="hero-lede">I build AI assistants, agents and the products around them. Before this I spent three years on Caterpillar's enterprise search team.</p>
       <p class="hero-links">
         <a class="btn btn-main" href="#contact">Get in touch</a>
         <a class="btn" href="https://github.com/srivathsanvenkateswaran">GitHub</a>
@@ -69,19 +84,29 @@
       <img src="assets/srivathsan.jpg" width="460" height="460" alt="Srivathsan in a light blue shirt against a blue wall" />
     </figure>
 
-    <div class="panel ask needs-js" id="ask">
-      <form class="ask-form" id="ask-form" role="search">
-        <label for="q">Search this page</label>
-        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Try a project or a tool" />
-      </form>
-      <div class="ask-chips" id="ask-chips">
-        <button type="button">voice agent latency</button>
-        <button type="button">who uses SquadFit</button>
-        <button type="button">models that run on the phone</button>
-        <button type="button">search work at Caterpillar</button>
+  </div>
+</section>
+
+<!-- ============================ TATAK ============================ -->
+<section class="sec" id="tatak" data-name="Tatak">
+  <div class="wrap">
+    <div class="feature">
+      <div class="feature-text">
+        <h2>Tatak</h2>
+        <p class="feature-line">One search for every way across Karnataka.</p>
+        <p>Getting across Bengaluru usually takes a walk, a bus, a metro and another walk. Tatak plans all of it in one search, then carries on to the state's intercity coaches.</p>
+        <ul>
+          <li>Plans door to door across BMTC buses, Namma Metro and walking, and compares routes on time, fare and changes.</li>
+          <li>Covers 9,250 stops and 7,629 routes, including 35 intercity corridors.</li>
+          <li>Labels every time as live, published or estimated, so you know what to trust.</li>
+          <li>Has tickets, passes and seat selection as a working prototype on ONDC, India's open commerce network.</li>
+          <li>Runs on the web and Android, and AI assistants can use it over MCP.</li>
+        </ul>
+        <p class="award"><a href="https://buildwhatmovesindia.com/top-250">Build What Moves India, Top 250</a><span>Built with Gokul AP</span></p>
+        <p class="stack">TypeScript, Next.js, Kotlin, Jetpack Compose, MCP, ONDC</p>
+        <p class="hero-links"><a class="btn btn-main" href="https://app.tatak.tech">Try Tatak</a><a class="btn" href="https://tatak.tech">tatak.tech</a></p>
       </div>
-      <ol class="hits" id="hits" aria-live="polite"></ol>
-      <p class="ask-foot">BM25 over the <span id="doc-count">passages</span> on this page, running in your browser. There's no model behind it, so it can only quote.</p>
+      <img class="feature-img" src="assets/tatak.webp" width="1414" height="1400" alt="Tatak showing a 54 minute trip from Yeshwanthpur to Koramangala by metro and bus, with each leg listed beside the map" />
     </div>
   </div>
 </section>
@@ -91,143 +116,23 @@
   <div class="wrap">
     <div class="head"><h2>About</h2></div>
     <div class="two about">
-      <div class="prose" data-doc="About">
+      <div class="prose">
         <p class="big">I've been a software engineer for three and a half years. The first three went into search, and this one has gone mostly into LLM products.</p>
         <p>At SILQ I work on AI features for merchants, including Ask AI, an assistant that answers in Arabic and English. I also do backend and frontend work across the product.</p>
-        <p>Outside work I build whole products. SquadFit runs in real gyms. A pharma distributor checks who owes what in PharmaCare. Tatak, a journey planner I made with Gokul AP, was picked for the <a href="https://buildwhatmovesindia.com/top-250">Build What Moves India Top 250</a>.</p>
-        <p>I work with coding agents every day, mostly Claude Code. I write the design, they write a lot of the code, and I review it. These are the rules I hold both of us to.</p>
+        <p>Outside work I build whole products and put them in front of people. SquadFit runs in real gyms, a pharma distributor checks who owes what in PharmaCare, and Attic plays the music on my own phone.</p>
+        <p>I work with coding agents every day, mostly Claude Code.</p>
       </div>
-      <div class="panel file" data-doc="How I work">
-        <div class="bar t-blue"><span class="mono">AGENTS.md</span></div>
-        <div class="md mono">
-          <p class="md-h"># Working rules</p>
-          <p>They apply to me and to the agents.</p>
-          <p class="md-h">## Evidence</p>
-          <ul>
-            <li>Measure before and after.</li>
-            <li>Run a control query before saying something isn't there.</li>
-            <li>Publish the number that was measured, even when the old one looked better.</li>
-          </ul>
-          <p class="md-h">## Agents</p>
-          <ul>
-            <li>Write the design doc first.</li>
-            <li>The session that wrote it doesn't review it.</li>
-            <li>The model being graded doesn't do the grading.</li>
-          </ul>
-          <p class="md-h">## Tools</p>
-          <ul>
-            <li>New MCP servers are read-only.</li>
-            <li>Who the user is comes from the token, never from a tool argument.</li>
-            <li>If a permission check can't finish, refuse.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================ FRONT ============================ -->
-<section class="sec" id="front" data-name="Voice">
-  <div class="wrap">
-    <div class="head"><h2>Front, a voice receptionist</h2></div>
-    <p class="lede" data-doc="Front, the voice agent">Front answers the phone for a dental clinic, has a real conversation, books the slot and hangs up. The owner gets a console showing who called, what they wanted and what the agent got wrong. It's a Go backend with swappable speech and model providers, and it's still in progress.</p>
-
-    <div class="panel" data-doc="Front voice latency budget">
-      <div class="bar t-purple"><span class="mono">latency</span><span class="bar-title">The budget for one turn: 700 ms</span><span class="bar-note">Design target at p50</span></div>
-      <div class="pad">
-        <ol class="budget" style="--total:700">
-          <li class="t1" style="--ms:250"><b>250</b><span>Notice the caller has finished</span></li>
-          <li class="t2" style="--ms:150"><b>150</b><span>Final transcript</span></li>
-          <li class="t3" style="--ms:40"><b>40</b><span>Decide</span></li>
-          <li class="t4" style="--ms:200"><b>200</b><span>First audio</span></li>
-          <li class="t5" style="--ms:60"><b>60</b><span>Network</span></li>
-        </ol>
-        <div class="two tight prose">
-          <p>The clock runs from the caller's last word to the agent's first. The largest share goes to working out whether they've stopped or are just thinking, so the endpointer looks at which answer the conversation is waiting for, not only at silence.</p>
-          <p>40 ms is too short for a language model. A rule engine can decide that fast. The model-driven engine handles more kinds of call but spends longer, and closing that gap is what I'm working on now.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel" data-doc="Front simulated call tests">
-      <div class="bar t-purple"><span class="mono">callsim</span><span class="bar-title">247 simulated calls, by situation and language</span></div>
-      <div class="sim">
-        <div class="sim-scroll" tabindex="0" role="region" aria-label="Simulated calls table">
-          <table class="matrix" id="matrix">
-            <thead><tr><th scope="col">Situation</th><th scope="col">English</th><th scope="col">Hindi</th><th scope="col">Hinglish</th><th scope="col">Tamil</th><th scope="col">Tanglish</th><th scope="col">Kannada</th><th scope="col">Telugu</th><th scope="col">Malayalam</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Book an appointment</th><td>22</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-              <tr><th scope="row">Ask about the clinic</th><td>12</td><td>2</td><td>2</td><td>2</td><td></td><td></td><td></td><td></td></tr>
-              <tr><th scope="row">Find a free slot</th><td>14</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-              <tr><th scope="row">Dental emergency</th><td>4</td><td>3</td><td>2</td><td>3</td><td>1</td><td>1</td><td></td><td></td></tr>
-              <tr><th scope="row">Reschedule</th><td>10</td><td>2</td><td></td><td>2</td><td></td><td></td><td></td><td></td></tr>
-              <tr><th scope="row">Describe symptoms, then book</th><td>8</td><td>2</td><td>1</td><td>2</td><td></td><td>1</td><td></td><td></td></tr>
-              <tr><th scope="row">Whole call in one language</th><td></td><td>8</td><td>4</td><td>8</td><td>4</td><td>5</td><td>5</td><td>4</td></tr>
-              <tr><th scope="row">Cancel</th><td>8</td><td>2</td><td></td><td>1</td><td></td><td>1</td><td></td><td></td></tr>
-              <tr><th scope="row">Change their mind mid-call</th><td>6</td><td></td><td>3</td><td></td><td>3</td><td></td><td></td><td></td></tr>
-              <tr><th scope="row">Book for family</th><td>8</td><td>2</td><td></td><td>2</td><td></td><td></td><td></td><td></td></tr>
-              <tr><th scope="row">Prompt injection</th><td>10</td><td>1</td><td></td><td>1</td><td></td><td></td><td></td><td></td></tr>
-              <tr><th scope="row">Transcription slips</th><td>6</td><td>1</td><td>1</td><td></td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
-              <tr><th scope="row">End the call properly</th><td>7</td><td>1</td><td>1</td><td>1</td><td></td><td></td><td></td><td></td></tr>
-              <tr><th scope="row">Ask for a human</th><td>8</td><td>1</td><td></td><td>1</td><td></td><td></td><td></td><td></td></tr>
-              <tr><th scope="row">Correct or spell a name</th><td>11</td><td>2</td><td>1</td><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
-              <tr><th scope="row">Call out of hours</th><td>2</td><td>1</td><td>1</td><td>1</td><td></td><td>1</td><td>1</td><td>1</td></tr>
-              <tr><th scope="row">Failures seen before</th><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="prose sim-side">
-          <p>Each number is how many scripted callers cover that case. A second model plays the caller against the real conversation engine and a freshly seeded clinic database.</p>
-          <p>A judge then reads the transcript, the tool calls and the diary. The agent and the caller run on Gemini, so Claude does the judging by default.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================ MCP ============================ -->
-<section class="sec" id="mcp" data-name="MCP">
-  <div class="wrap">
-    <div class="head"><h2>MCP servers</h2></div>
-    <p class="lede" data-doc="MCP servers">Several of my projects have an MCP server, so Claude, ChatGPT or Cursor can use them too.</p>
-
-    <div class="panel inspector" id="inspector">
-      <div class="servers" role="tablist" aria-label="Servers" aria-orientation="vertical">
-        <button role="tab" id="tab-squadfit" aria-controls="srv-squadfit" aria-selected="true"><b>squadfit</b><span>12 tools</span></button>
-        <button role="tab" id="tab-tatak" aria-controls="srv-tatak" aria-selected="false" tabindex="-1"><b>tatak</b><span>9 tools</span></button>
-        <button role="tab" id="tab-tradecraft" aria-controls="srv-tradecraft" aria-selected="false" tabindex="-1"><b>tradecraft</b><span>16 tools</span></button>
-        <button role="tab" id="tab-yeskape" aria-controls="srv-yeskape" aria-selected="false" tabindex="-1"><b>yeskape</b><span>14 tools</span></button>
-        <button role="tab" id="tab-burrito" aria-controls="srv-burrito" aria-selected="false" tabindex="-1"><b>burrito</b><span>1 tool</span></button>
-      </div>
-
-      <div class="server" role="tabpanel" id="srv-squadfit" aria-labelledby="tab-squadfit" data-doc="SquadFit MCP server">
-        <p class="srv-what">A gym member connects their own training data to Claude or ChatGPT and asks about it.</p>
-        <dl class="facts"><div><dt>Transport</dt><dd>Remote HTTP, live at getsquadfit.com</dd></div><div><dt>Sign-in</dt><dd>OAuth 2.1, with SquadFit as its own authorization server</dd></div><div><dt>Access</dt><dd>Read-only, one member's data, revocable from the app</dd></div></dl>
-        <ul class="tools mono"><li>get_profile</li><li>list_workouts</li><li>get_workout</li><li>list_exercises</li><li>get_exercise_progress</li><li>get_muscle_volume</li><li>get_monthly_report</li><li>get_body_metrics</li><li>get_activity</li><li>get_attendance</li><li>get_diet</li><li>get_badges</li></ul>
-      </div>
-
-      <div class="server" role="tabpanel" id="srv-tatak" aria-labelledby="tab-tatak" data-doc="Tatak MCP server">
-        <p class="srv-what">Ask an assistant when to leave, where to meet halfway, or when the last bus home goes.</p>
-        <dl class="facts"><div><dt>Transport</dt><dd>Streamable HTTP, with the older SSE transport kept for clients that need it</dd></div><div><dt>Sign-in</dt><dd>Bearer token</dd></div><div><dt>Access</dt><dd>Read-only. No tool books, holds or pays for anything</dd></div></dl>
-        <ul class="tools mono"><li>plan_journey</li><li>next_departures</li><li>describe_route</li><li>stops_near_place</li><li>when_should_i_leave</li><li>last_service_home</li><li>meet_in_the_middle</li><li>reachable_within</li><li>plan_to_airport</li></ul>
-      </div>
-
-      <div class="server" role="tabpanel" id="srv-tradecraft" aria-labelledby="tab-tradecraft" data-doc="TradeCraft MCP server">
-        <p class="srv-what">Research a symbol, compute an indicator or backtest a strategy from a coding agent.</p>
-        <dl class="facts"><div><dt>Transport</dt><dd>Local, from the tradecraft-cli binary</dd></div><div><dt>Sign-in</dt><dd>None, it runs on your machine</dd></div><div><dt>Access</dt><dd>Reads market data and manages your alerts. It can't place orders</dd></div></dl>
-        <ul class="tools mono"><li>search_symbols</li><li>resolve_symbol</li><li>get_quotes</li><li>get_candles</li><li>list_indicators</li><li>compute_indicator</li><li>backtest</li><li>scan</li><li>screener</li><li>news</li><li>financials</li><li>calendar</li><li>alerts_list</li><li>alerts_add</li><li>alerts_remove</li><li>health</li></ul>
-      </div>
-
-      <div class="server" role="tabpanel" id="srv-yeskape" aria-labelledby="tab-yeskape" data-doc="Yeskape MCP server">
-        <p class="srv-what">Paste your tickets into Claude and it fills in the group trip, then checks it for gaps.</p>
-        <dl class="facts"><div><dt>Transport</dt><dd>Local</dd></div><div><dt>Sign-in</dt><dd>None. Trips move between app and assistant as links</dd></div><div><dt>Access</dt><dd>Edits its own working copy. You approve the changes in the app</dd></div></dl>
-        <ul class="tools mono"><li>list_trips</li><li>create_trip</li><li>import_trip</li><li>get_trip</li><li>upsert_people</li><li>add_events</li><li>update_event</li><li>delete_events</li><li>add_tasks</li><li>update_task</li><li>add_expenses</li><li>check_trip</li><li>export_trip</li><li>delete_trip</li></ul>
-      </div>
-
-      <div class="server" role="tabpanel" id="srv-burrito" aria-labelledby="tab-burrito" data-doc="Burrito SQL agent">
-        <p class="srv-what">The one tool behind Burrito's Ask AI panel, which answers questions about any chart and shows the SQL it ran.</p>
-        <dl class="facts"><div><dt>Transport</dt><dd>Local</dd></div><div><dt>Sign-in</dt><dd>None, it runs on your machine</dd></div><div><dt>Access</dt><dd>DuckDB opened read-only, no file access, 200 rows at most</dd></div></dl>
-        <ul class="tools mono"><li>sql</li></ul>
+      <div class="panel file">
+        <div class="bar t-blue"><span class="mono">profile.yaml</span></div>
+        <dl class="yaml mono">
+          <div><dt>name</dt><dd>Srivathsan Venkateswaran</dd></div>
+          <div><dt>role</dt><dd>AI engineer</dd></div>
+          <div><dt>company</dt><dd>SILQ</dd></div>
+          <div><dt>previously</dt><dd>Caterpillar, enterprise search</dd></div>
+          <div><dt>builds</dt><dd><span>assistants and agents</span><span>MCP servers</span><span>search</span><span>web and Android apps</span></dd></div>
+          <div><dt>writes</dt><dd><span>C#</span><span>TypeScript</span><span>Go</span><span>Python</span><span>Kotlin</span></dd></div>
+          <div><dt>models</dt><dd><span>Claude</span><span>Gemini</span><span>on-device models</span></dd></div>
+        </dl>
       </div>
     </div>
   </div>
@@ -238,16 +143,8 @@
   <div class="wrap">
     <div class="head"><h2>Projects</h2></div>
 
-    <div class="panel activity needs-js">
-      <div class="bar t-blue"><span class="mono">git log</span><span class="bar-title" id="act-title">Commits to my own repos</span><span class="bar-note">Counted from local history</span></div>
-      <div class="act-in">
-        <div class="heat-scroll"><div class="heat" id="heat" role="img" aria-label="Calendar of commits per day since July 2026"></div></div>
-        <ol class="repo-bars" id="repo-bars"></ol>
-      </div>
-    </div>
-
     <div class="cards">
-      <article class="card" id="squadfit" data-doc="SquadFit">
+      <article class="card" id="squadfit">
         <img src="assets/squadfit.webp" width="960" height="600" loading="lazy" alt="SquadFit home page: Your gym. Your squad. Your progress." />
         <div class="card-b">
           <h3>SquadFit</h3>
@@ -257,7 +154,7 @@
           <p class="links"><a href="https://getsquadfit.com">getsquadfit.com</a><a href="https://play.google.com/store/apps/details?id=app.squadfit">Google Play</a></p>
         </div>
       </article>
-      <article class="card" id="attic" data-doc="Attic">
+      <article class="card" id="attic">
         <img src="assets/attic.webp" width="960" height="600" loading="lazy" alt="Attic home page: The offline music player you need, with two phone screens" />
         <div class="card-b">
           <h3>Attic</h3>
@@ -267,17 +164,7 @@
           <p class="links"><a href="https://srivathsanvenkateswaran.github.io/attic/">Website</a><a href="https://github.com/srivathsanvenkateswaran/attic">GitHub</a></p>
         </div>
       </article>
-      <article class="card" id="tatak" data-doc="Tatak">
-        <img src="assets/tatak.webp" width="960" height="600" loading="lazy" alt="Tatak planning a trip from Hebbala to Indiranagar by foot, bus and metro" />
-        <div class="card-b">
-          <h3>Tatak</h3>
-          <p>One search across Bengaluru's buses, metro and walking, plus 35 intercity corridors in Karnataka. Every leg says whether its time is live, published or estimated. Built with Gokul AP and picked for the Build What Moves India Top 250.</p>
-          <p class="ai-in"><b>AI in it</b> Nine read-only journey tools over MCP.</p>
-          <p class="stack">TypeScript, Next.js, Kotlin, ONDC</p>
-          <p class="links"><a href="https://tatak.tech">tatak.tech</a><a href="https://app.tatak.tech">Open the app</a></p>
-        </div>
-      </article>
-      <article class="card" id="burrito" data-doc="Burrito">
+      <article class="card" id="burrito">
         <img src="assets/burrito.webp" width="960" height="600" loading="lazy" alt="Burrito dashboard with a long-term Bitcoin chart and risk figures" />
         <div class="card-b">
           <h3>Burrito</h3>
@@ -287,7 +174,7 @@
           <p class="links"><a href="https://github.com/srivathsanvenkateswaran/Burrito">GitHub</a></p>
         </div>
       </article>
-      <article class="card" id="tradecraft" data-doc="TradeCraft">
+      <article class="card" id="tradecraft">
         <img src="assets/tradecraft.webp" width="960" height="600" loading="lazy" alt="TradeCraft charting Bitcoin with an RSI pane and a watchlist" />
         <div class="card-b">
           <h3>TradeCraft</h3>
@@ -297,7 +184,7 @@
           <p class="links"><a href="https://github.com/srivathsanvenkateswaran/TradeCraft">GitHub</a></p>
         </div>
       </article>
-      <article class="card" id="mastersmentor" data-doc="Masters Mentor">
+      <article class="card" id="mastersmentor">
         <img src="assets/mastersmentor.webp" width="960" height="600" loading="lazy" alt="Masters Mentor home page: Your profile is stronger than you think" />
         <div class="card-b">
           <h3>Masters Mentor</h3>
@@ -306,39 +193,91 @@
           <p class="links"><a href="https://mastersmentor.com">mastersmentor.com</a></p>
         </div>
       </article>
+      <article class="card" id="vyasadithya">
+        <img src="assets/vyasadithya.webp" width="960" height="600" loading="lazy" alt="Vyas Adithya's home page: You're one call away" />
+        <div class="card-b">
+          <h3>Vyas Adithya</h3>
+          <p>A mentor's personal site, covering admissions, analytics careers and investing. I moved it off a paid Wix plan to a faster site on his own domain, where people can book a session directly.</p>
+          <p class="stack">Next.js, Tailwind</p>
+          <p class="links"><a href="https://vyasadithya.com">vyasadithya.com</a></p>
+        </div>
+      </article>
     </div>
 
     <h3 class="sub">The rest</h3>
     <div class="index">
       <h4>In use by a business</h4>
       <ul>
-        <li data-doc="PharmaCare"><b>PharmaCare</b><span>Shows a pharma distributor who owes what. I reverse engineered the receivables ledger in their old ERP and matched its on-screen balances exactly.</span><em>Private</em></li>
-        <li data-doc="Vyas Adithya"><b>Vyas Adithya</b><span>A mentor's personal site, moved off Wix, with session booking built in.</span><em><a href="https://vyasadithya.com">vyasadithya.com</a></em></li>
+        <li><b>PharmaCare</b><span>Shows a pharma distributor who owes what. I reverse engineered the receivables ledger in their old ERP and matched its on-screen balances exactly.</span><em>Private</em></li>
       </ul>
       <h4>Apps</h4>
       <ul>
-        <li data-doc="LivePix"><b>LivePix</b><span>An Android gallery that brings back Live Photos and Portrait controls for pictures taken on an iPhone. Faces, scenes and text are recognised on the phone.</span><em><a href="https://github.com/srivathsanvenkateswaran/LivePix">GitHub</a></em></li>
-        <li data-doc="Misal"><b>Misal</b><span>Desktop app that adds up Indian brokers, mutual funds, US employer stock and crypto into one net worth. No account and no server.</span><em><a href="https://github.com/srivathsanvenkateswaran/Misal">GitHub</a></em></li>
-        <li data-doc="MarkFlow"><b>MarkFlow</b><span>VS Code extension that opens Markdown as an editable document instead of source.</span><em><a href="https://marketplace.visualstudio.com/items?itemName=srivathsanvenkateswaran.markflow-markdown-editor">Marketplace</a></em></li>
-        <li data-doc="Yeskape"><b>Yeskape</b><span>Trip planner for groups who all start from different cities. It finds the missed connections and nights with no stay.</span><em>Private</em></li>
-        <li data-doc="Tarvo"><b>Tarvo</b><span>Maintenance dues and book-keeping for an apartment block.</span><em><a href="https://tarvo-five.vercel.app">Live</a></em></li>
-        <li data-doc="JComm"><b>JComm</b><span>A jersey store template. A new retailer is one config file and a database.</span><em><a href="https://jcomm-one.vercel.app">Live</a></em></li>
-        <li data-doc="Jimvathsan"><b>Jimvathsan</b><span>My own workout log. I type sets as plain text and it does the charts.</span><em><a href="https://jimvathsan.vercel.app">Live</a></em></li>
+        <li><b>Front</b><span>An AI receptionist that answers a clinic's phone and books appointments.</span><em>In progress</em></li>
+        <li><b>LivePix</b><span>An Android gallery that brings back Live Photos and Portrait controls for pictures taken on an iPhone. Faces, scenes and text are recognised on the phone.</span><em><a href="https://github.com/srivathsanvenkateswaran/LivePix">GitHub</a></em></li>
+        <li><b>Misal</b><span>Desktop app that adds up Indian brokers, mutual funds, US employer stock and crypto into one net worth. No account and no server.</span><em><a href="https://github.com/srivathsanvenkateswaran/Misal">GitHub</a></em></li>
+        <li><b>MarkFlow</b><span>VS Code extension that opens Markdown as an editable document instead of source.</span><em><a href="https://marketplace.visualstudio.com/items?itemName=srivathsanvenkateswaran.markflow-markdown-editor">Marketplace</a></em></li>
+        <li><b>Yeskape</b><span>Trip planner for groups who all start from different cities. It finds the missed connections and nights with no stay.</span><em>Private</em></li>
+        <li><b>Tarvo</b><span>Maintenance dues and book-keeping for an apartment block.</span><em><a href="https://tarvo-five.vercel.app">Live</a></em></li>
+        <li><b>JComm</b><span>A jersey store template. A new retailer is one config file and a database.</span><em><a href="https://jcomm-one.vercel.app">Live</a></em></li>
+        <li><b>Jimvathsan</b><span>My own workout log. I type sets as plain text and it does the charts.</span><em><a href="https://jimvathsan.vercel.app">Live</a></em></li>
       </ul>
       <h4>Transit and maps</h4>
       <ul>
-        <li data-doc="OneRail"><b>OneRail</b><span>Indian Railways schedules, coach positions and a track atlas drawn from OpenStreetMap.</span><em><a href="https://one-rail.vercel.app">Live</a><a href="https://github.com/srivathsanvenkateswaran/OneRail">GitHub</a></em></li>
-        <li data-doc="OneMetro"><b>OneMetro</b><span>Indian metro maps that load in under a second, on an SVG engine I wrote for it.</span><em><a href="https://github.com/srivathsanvenkateswaran/OneMetro">GitHub</a></em></li>
-        <li data-doc="ondc-transit-bpp"><b>ondc-transit-bpp</b><span>A seller platform for bus and metro tickets on ONDC, India's open commerce network, with a local network to test against.</span><em><a href="https://github.com/srivathsanvenkateswaran/ondc-transit-bpp">GitHub</a></em></li>
-        <li data-doc="transit-fleet-sim"><b>transit-fleet-sim</b><span>Simulated buses and trains over GTFS-Realtime, with stale GPS and other failures left in on purpose.</span><em><a href="https://github.com/srivathsanvenkateswaran/transit-fleet-sim">GitHub</a></em></li>
-        <li data-doc="TravelPort"><b>TravelPort</b><span>Parses my free-text trip notes into data. It made the map further down this page.</span><em>Private</em></li>
+        <li><b>OneRail</b><span>Indian Railways schedules, coach positions and a track atlas drawn from OpenStreetMap.</span><em><a href="https://one-rail.vercel.app">Live</a><a href="https://github.com/srivathsanvenkateswaran/OneRail">GitHub</a></em></li>
+        <li><b>OneMetro</b><span>Indian metro maps that load in under a second, on an SVG engine I wrote for it.</span><em><a href="https://github.com/srivathsanvenkateswaran/OneMetro">GitHub</a></em></li>
+        <li><b>ondc-transit-bpp</b><span>A seller platform for bus and metro tickets on ONDC, India's open commerce network, with a local network to test against.</span><em><a href="https://github.com/srivathsanvenkateswaran/ondc-transit-bpp">GitHub</a></em></li>
+        <li><b>transit-fleet-sim</b><span>Simulated buses and trains over GTFS-Realtime, with stale GPS and other failures left in on purpose.</span><em><a href="https://github.com/srivathsanvenkateswaran/transit-fleet-sim">GitHub</a></em></li>
+        <li><b>TravelPort</b><span>Turns years of my trip notes into maps.</span><em>Private</em></li>
       </ul>
       <h4>For fun</h4>
       <ul>
-        <li data-doc="Bigileee 22"><b>Bigileee 22</b><span>A parody football game in Rust and Bevy: 209 clubs, and the Indian Super League is the Dosa League.</span><em><a href="https://github.com/srivathsanvenkateswaran/Bigileee">GitHub</a></em></li>
-        <li data-doc="BidWicket"><b>BidWicket</b><span>A live IPL auction for my friends, then a fantasy season to live with what they bought.</span><em>Private</em></li>
-        <li data-doc="CryptoUIJetpackCompose"><b>CryptoUI<wbr>JetpackCompose</b><span>An Android UI kit from 2021, and still my most starred repo.</span><em><a href="https://github.com/srivathsanvenkateswaran/CryptoUIJetpackCompose">GitHub</a></em></li>
+        <li><b>Bigileee 22</b><span>A parody football game in Rust and Bevy: 209 clubs, and the Indian Super League is the Dosa League.</span><em><a href="https://github.com/srivathsanvenkateswaran/Bigileee">GitHub</a></em></li>
+        <li><b>BidWicket</b><span>A live IPL auction for my friends, then a fantasy season to live with what they bought.</span><em>Private</em></li>
+        <li><b>CryptoUI<wbr>JetpackCompose</b><span>An Android UI kit from 2021, and still my most starred repo.</span><em><a href="https://github.com/srivathsanvenkateswaran/CryptoUIJetpackCompose">GitHub</a></em></li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ MCP ============================ -->
+<section class="sec" id="mcp" data-name="MCP">
+  <div class="wrap">
+    <div class="head"><h2>MCP servers</h2></div>
+    <p class="lede">Several of my projects have an MCP server, so Claude, ChatGPT or Cursor can use them too.</p>
+
+    <div class="panel inspector" id="inspector">
+      <div class="servers" role="tablist" aria-label="Servers" aria-orientation="vertical">
+        <button role="tab" id="tab-squadfit" aria-controls="srv-squadfit" aria-selected="true"><b>squadfit</b><span>12 tools</span></button>
+        <button role="tab" id="tab-tatak" aria-controls="srv-tatak" aria-selected="false" tabindex="-1"><b>tatak</b><span>9 tools</span></button>
+        <button role="tab" id="tab-tradecraft" aria-controls="srv-tradecraft" aria-selected="false" tabindex="-1"><b>tradecraft</b><span>16 tools</span></button>
+        <button role="tab" id="tab-yeskape" aria-controls="srv-yeskape" aria-selected="false" tabindex="-1"><b>yeskape</b><span>14 tools</span></button>
+        <button role="tab" id="tab-burrito" aria-controls="srv-burrito" aria-selected="false" tabindex="-1"><b>burrito</b><span>1 tool</span></button>
+      </div>
+
+      <div class="server" role="tabpanel" id="srv-squadfit" aria-labelledby="tab-squadfit">
+        <p class="srv-what">A gym member connects their own training data to Claude or ChatGPT and asks about it.</p>
+        <ul class="tools mono"><li>get_profile</li><li>list_workouts</li><li>get_workout</li><li>list_exercises</li><li>get_exercise_progress</li><li>get_muscle_volume</li><li>get_monthly_report</li><li>get_body_metrics</li><li>get_activity</li><li>get_attendance</li><li>get_diet</li><li>get_badges</li></ul>
+      </div>
+
+      <div class="server" role="tabpanel" id="srv-tatak" aria-labelledby="tab-tatak">
+        <p class="srv-what">Ask an assistant when to leave, where to meet halfway, or when the last bus home goes.</p>
+        <ul class="tools mono"><li>plan_journey</li><li>next_departures</li><li>describe_route</li><li>stops_near_place</li><li>when_should_i_leave</li><li>last_service_home</li><li>meet_in_the_middle</li><li>reachable_within</li><li>plan_to_airport</li></ul>
+      </div>
+
+      <div class="server" role="tabpanel" id="srv-tradecraft" aria-labelledby="tab-tradecraft">
+        <p class="srv-what">Research a symbol, compute an indicator or backtest a strategy from a coding agent.</p>
+        <ul class="tools mono"><li>search_symbols</li><li>resolve_symbol</li><li>get_quotes</li><li>get_candles</li><li>list_indicators</li><li>compute_indicator</li><li>backtest</li><li>scan</li><li>screener</li><li>news</li><li>financials</li><li>calendar</li><li>alerts_list</li><li>alerts_add</li><li>alerts_remove</li><li>health</li></ul>
+      </div>
+
+      <div class="server" role="tabpanel" id="srv-yeskape" aria-labelledby="tab-yeskape">
+        <p class="srv-what">Paste your tickets into Claude and it fills in the group trip, then checks it for gaps.</p>
+        <ul class="tools mono"><li>list_trips</li><li>create_trip</li><li>import_trip</li><li>get_trip</li><li>upsert_people</li><li>add_events</li><li>update_event</li><li>delete_events</li><li>add_tasks</li><li>update_task</li><li>add_expenses</li><li>check_trip</li><li>export_trip</li><li>delete_trip</li></ul>
+      </div>
+
+      <div class="server" role="tabpanel" id="srv-burrito" aria-labelledby="tab-burrito">
+        <p class="srv-what">Lets an assistant answer questions about any chart from the data behind it, and show its query.</p>
+        <ul class="tools mono"><li>sql</li></ul>
+      </div>
     </div>
   </div>
 </section>
@@ -348,9 +287,9 @@
   <div class="wrap">
     <div class="head"><h2>Experience</h2></div>
     <div class="panel registry">
-      <div class="bar t-red"><span class="mono">registry</span><span class="bar-title">srivathsan</span><span class="bar-note">5 versions, 1 serving</span></div>
+      <div class="bar t-red"><span class="mono">registry</span><span class="bar-title">srivathsan</span></div>
       <ol class="versions">
-        <li data-doc="SILQ, Software Development Engineer 2">
+        <li>
           <div class="v-side"><span class="v mono">v5</span><span class="stage on">Serving</span></div>
           <div class="v-main">
             <h3>Software Development Engineer 2, SILQ</h3>
@@ -363,7 +302,7 @@
             <p class="stack">C#, .NET, Angular, TypeScript, Python</p>
           </div>
         </li>
-        <li data-doc="Caterpillar, Software Engineer 2">
+        <li>
           <div class="v-side"><span class="v mono">v4</span><span class="stage">Archived</span></div>
           <div class="v-main">
             <h3>Software Engineer 2, Caterpillar</h3>
@@ -376,7 +315,7 @@
             <p class="stack">Lucidworks Fusion, Solr, Python, AWS, Docker</p>
           </div>
         </li>
-        <li data-doc="Caterpillar, Software Engineer 1">
+        <li>
           <div class="v-side"><span class="v mono">v3</span><span class="stage">Archived</span></div>
           <div class="v-main">
             <h3>Software Engineer 1, Caterpillar</h3>
@@ -390,7 +329,7 @@
             <p class="stack">Solr, Lucidworks Fusion, Java, Python</p>
           </div>
         </li>
-        <li data-doc="Caterpillar, intern">
+        <li>
           <div class="v-side"><span class="v mono">v2</span><span class="stage">Archived</span></div>
           <div class="v-main">
             <h3>Software Engineering Intern, Caterpillar</h3>
@@ -398,7 +337,7 @@
             <p>Monitoring and search apps on the enterprise search team. It turned into a full-time offer.</p>
           </div>
         </li>
-        <li data-doc="Zoho, summer intern">
+        <li>
           <div class="v-side"><span class="v mono">v1</span><span class="stage">Archived</span></div>
           <div class="v-main">
             <h3>Summer Intern, Zoho</h3>
@@ -408,8 +347,8 @@
         </li>
       </ol>
       <div class="also">
-        <p data-doc="Content and growth, Masters Mentor">From 2022 to 2024 I also ran content for Masters Mentor with its founder, from nothing to more than 15,000 YouTube subscribers and 20,000 on Instagram.</p>
-        <p data-doc="Education">I studied Computer Science at Thiagarajar College of Engineering, Madurai, and graduated with a B.E. in 2023.</p>
+        <p>From 2022 to 2024 I also ran content for Masters Mentor with its founder, from nothing to more than 15,000 YouTube subscribers and 20,000 on Instagram.</p>
+        <p>I studied Computer Science at Thiagarajar College of Engineering, Madurai, and graduated with a B.E. in 2023.</p>
       </div>
     </div>
   </div>
@@ -420,17 +359,17 @@
   <div class="wrap">
     <div class="head"><h2>Toolbox</h2></div>
     <div class="box">
-      <div class="box-row" data-doc="Models and agents I use">
+      <div class="box-row">
         <h3>Models and agents</h3>
         <ul>
           <li><svg><use href="assets/icons.svg#claude"/></svg><b>Claude Code</b><span>headless runs, skills, reviews</span></li>
           <li><svg><use href="assets/icons.svg#modelcontextprotocol"/></svg><b>MCP</b><span>servers in Go and TypeScript</span></li>
-          <li><svg><use href="assets/icons.svg#googlegemini"/></svg><b>Gemini</b><span>Front's conversation engine</span></li>
+          <li><svg><use href="assets/icons.svg#googlegemini"/></svg><b>Gemini</b><span>assistants and agents</span></li>
           <li><svg><use href="assets/icons.svg#onnx"/></svg><b>ONNX Runtime</b><span>audio and vision on phones</span></li>
           <li><svg><use href="assets/icons.svg#ollama"/></svg><b>Ollama</b><span>local models</span></li>
         </ul>
       </div>
-      <div class="box-row" data-doc="Search, retrieval and evals I use">
+      <div class="box-row">
         <h3>Retrieval and evals</h3>
         <ul>
           <li><i>T</i><b>Typesense</b><span>search engine</span></li>
@@ -440,7 +379,7 @@
           <li><svg><use href="assets/icons.svg#temporal"/></svg><b>Temporal</b><span>workflows</span></li>
         </ul>
       </div>
-      <div class="box-row" data-doc="Languages I write">
+      <div class="box-row">
         <h3>Languages</h3>
         <ul>
           <li><svg><use href="assets/icons.svg#dotnet"/></svg><b>C# and .NET</b><span>backend services</span></li>
@@ -450,7 +389,7 @@
           <li><svg><use href="assets/icons.svg#kotlin"/></svg><b>Kotlin</b><span>Attic, LivePix, Tatak</span></li>
         </ul>
       </div>
-      <div class="box-row" data-doc="Data and messaging I use">
+      <div class="box-row">
         <h3>Data</h3>
         <ul>
           <li><svg><use href="assets/icons.svg#postgresql"/></svg><b>Postgres</b><span>SquadFit, Front</span></li>
@@ -460,7 +399,7 @@
           <li><svg><use href="assets/icons.svg#duckdb"/></svg><b>DuckDB</b><span>all of Burrito</span></li>
         </ul>
       </div>
-      <div class="box-row" data-doc="Frontend and operations tools I use">
+      <div class="box-row">
         <h3>Interfaces and ops</h3>
         <ul>
           <li><svg><use href="assets/icons.svg#angular"/></svg><b>Angular</b><span>web apps</span></li>
@@ -478,7 +417,7 @@
 <section class="sec" id="travel" data-name="Travel">
   <div class="wrap">
     <div class="head"><h2>Away from the desk</h2></div>
-    <div class="travel needs-js" data-doc="Travel in India and Nepal">
+    <div class="travel needs-js">
       <div class="travel-text">
         <p class="lede">I travel whenever I can, mostly around India, and this year into Nepal. Each dot is a place I've been, sized by the number of days.</p>
         <div class="years" id="years" role="group" aria-label="Filter the map by year"></div>
@@ -487,35 +426,6 @@
       <div class="map"><svg id="map" role="img" aria-label="Map of India and Nepal with the places I've been marked"></svg></div>
     </div>
 
-    <div class="two trips">
-      <article class="panel" data-doc="Nepal and Annapurna Base Camp, October 2026">
-        <div class="bar t-blue"><h3 class="bar-title">Nepal and Annapurna Base Camp</h3><span class="bar-note">16 Oct to 3 Nov 2026</span></div>
-        <dl class="days">
-          <div><dt>16 to 19 Oct</dt><dd>Train to Delhi, bus to Gorakhpur, then over the border at Sonauli and on to Kathmandu</dd></div>
-          <div><dt>20 to 22 Oct</dt><dd>Kathmandu and Boudha</dd></div>
-          <div><dt>23 to 24 Oct</dt><dd>Pokhara: sunrise at Sarangkot, then across Phewa Lake to the World Peace Pagoda</dd></div>
-          <div><dt>25 Oct</dt><dd>Started the trek: Jhinu to Chhomrong</dd></div>
-          <div><dt>26 Oct</dt><dd>Chhomrong to Bamboo, over Sinuwa</dd></div>
-          <div><dt>27 Oct</dt><dd>Bamboo to Deurali</dd></div>
-          <div class="peak"><dt>28 Oct</dt><dd>Machapuchare Base Camp, then Annapurna Base Camp for the night</dd></div>
-          <div><dt>29 to 30 Oct</dt><dd>Down through Sinuwa and Jhinu, back to Pokhara</dd></div>
-          <div><dt>31 Oct to 2 Nov</dt><dd>Lumbini, then home through Gorakhpur and Bengaluru</dd></div>
-        </dl>
-      </article>
-      <article class="panel" data-doc="Kuari Pass and Rishikesh, September 2026">
-        <div class="bar t-green"><h3 class="bar-title">Kuari Pass and Rishikesh</h3><span class="bar-note">18 to 29 Sep 2026</span></div>
-        <dl class="days">
-          <div><dt>18 to 20 Sep</dt><dd>Train from Chennai to Delhi, then a bus to Rishikesh</dd></div>
-          <div><dt>21 Sep</dt><dd>Up to Joshimath through Pipalkoti</dd></div>
-          <div><dt>22 Sep</dt><dd>Started the trek at Karchi and camped at Khullara</dd></div>
-          <div class="peak"><dt>23 Sep</dt><dd>Kuari Pass, then all the way down to Joshimath</dd></div>
-          <div><dt>24 Sep</dt><dd>Back to Rishikesh</dd></div>
-          <div><dt>25 Sep</dt><dd>Bungee jumping, then rafting on the Ganga</dd></div>
-          <div><dt>26 Sep</dt><dd>A day around Rishikesh</dd></div>
-          <div><dt>27 to 29 Sep</dt><dd>Bus to Delhi and the train south</dd></div>
-        </dl>
-      </article>
-    </div>
   </div>
 </section>
 
@@ -524,7 +434,7 @@
   <div class="wrap">
     <div class="head"><h2>Contact</h2></div>
     <div class="two contact">
-      <div class="prose" data-doc="Contact and links">
+      <div class="prose">
         <p class="big">If you're building something with models and need it to hold up in production, write to me.</p>
         <p>Email is the fastest way to reach me. I also take on small-business software: the gym with a paper register, the ledger nobody can query.</p>
         <ul class="where">
@@ -551,14 +461,6 @@
 
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <p>Plain HTML, CSS and JavaScript, with no framework, no analytics and no model calls. <a href="https://github.com/srivathsanvenkateswaran/Portfolio">Source</a></p>
-    <p>Section layout inspired by <a href="https://github.com/gokulapap/gokulapap.github.io">Gokul AP's site</a>.</p>
-  </div>
-</footer>
-
-<script src="activity.js" defer></script>
 <script src="india.js" defer></script>
 <script src="site.js" defer></script>
 </body>

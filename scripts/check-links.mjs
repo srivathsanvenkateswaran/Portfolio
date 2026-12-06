@@ -43,14 +43,7 @@ for (const [, id] of html.matchAll(/icons\.svg#([a-z0-9]+)/g)) if (!icons.includ
 for (const [, src] of html.matchAll(/src="((?!http)[^"]+)"/g)) if (!existsSync(join(root, src))) fail(`missing file ${src}`);
 if (html.includes("—")) fail("there is an em dash in index.html");
 
-const docs = [...html.matchAll(/data-doc="([^"]+)"/g)].map((m) => m[1]);
-docs.filter((d, i) => docs.indexOf(d) !== i).forEach((d) => fail(`two passages are called "${d}"`));
-
 /* Counts the page states have to match what it lists. */
-const matrix = html.match(/<table class="matrix"[\s\S]*?<\/table>/)[0];
-const calls = [...matrix.matchAll(/<td>(\d+)<\/td>/g)].reduce((a, m) => a + Number(m[1]), 0);
-const saidCalls = Number(html.match(/(\d+) simulated calls/)[1]);
-if (calls !== saidCalls) fail(`the call matrix adds up to ${calls}, the heading says ${saidCalls}`);
 for (const [, name, n] of html.matchAll(/<b>(\w+)<\/b><span>(\d+) tools?<\/span>/g)) {
   const block = html.split(`id="srv-${name}"`)[1].match(/<ul class="tools[\s\S]*?<\/ul>/)[0];
   const listed = (block.match(/<li>/g) || []).length;
@@ -89,7 +82,7 @@ if (!offline) {
   }));
 }
 
-console.log(`${links.length} outside links, ${docs.length} searchable passages, ${calls} simulated calls`);
+console.log(`${links.length} outside links`);
 if (problems.length) {
   console.error(`\n${problems.length} problem(s):`);
   problems.forEach((p) => console.error("  " + p));
